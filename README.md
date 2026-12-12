@@ -3,12 +3,13 @@
 [![skills.sh](https://skills.sh/b/ProxyLane/skills)](https://skills.sh/ProxyLane/skills)
 [![tests](https://github.com/ProxyLane/skills/actions/workflows/tests.yml/badge.svg)](https://github.com/ProxyLane/skills/actions/workflows/tests.yml)
 
-Practical agent skills from [ProxyLane](https://proxylane.dev?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=readme) for proxies, scraping and browser automation. They work with any proxy provider: you supply the endpoint and credentials privately, and nothing requires a ProxyLane account or SDK.
+Practical agent skills from [ProxyLane](https://proxylane.dev?utm_source=github&utm_medium=referral&utm_campaign=agent-skills&utm_content=readme) for proxies, scraping and browser automation. `web-scraping` and `proxy-setup` work with any proxy provider (you supply the endpoint and credentials privately); `proxylane-mcp` and `proxylane-api` connect a ProxyLane account directly to your agent.
 
 | Skill | Ask your agent | What it does |
 | --- | --- | --- |
 | [`web-scraping`](skills/web-scraping/SKILL.md) | “Scrape these product pages through my proxy.” “Why does this site return 403?” | Picks the cheapest tool that works (Scrapling, Crawl4AI, Patchright, Camoufox, HeadlessX), wires the proxy, classifies every page and escalates one change at a time |
 | [`proxy-setup`](skills/proxy-setup/SKILL.md) | “Set up my residential proxy in Python and verify the exit IP.” | Configures HTTP or SOCKS5 for curl and Requests, verifies the exit and diagnoses 407s, timeouts and TLS errors |
+| [`proxylane-mcp`](skills/proxylane-mcp/SKILL.md) | “Connect ProxyLane MCP and set up 20 checked sticky sessions for Octo Browser.” | Connects `https://proxylane.dev/mcp` over OAuth 2.1, verifies Scamalytics fraud scores (`max_score: 25`), exports antidetect/URL fleets and quotes static Native ISP IPs |
 | [`proxylane-api`](skills/proxylane-api/SKILL.md) | “Give each of my 5 offices 100 GB.” “Who is running out of traffic?” | Runs a ProxyLane account through its API: traffic balance, a sub-user per office, teammate or client, moving GB, proxy lists and usage reports |
 
 ## Install
@@ -16,6 +17,7 @@ Practical agent skills from [ProxyLane](https://proxylane.dev?utm_source=github&
 ```sh
 npx skills add ProxyLane/skills --skill web-scraping
 npx skills add ProxyLane/skills --skill proxy-setup
+npx skills add ProxyLane/skills --skill proxylane-mcp
 npx skills add ProxyLane/skills --skill proxylane-api
 ```
 
@@ -47,6 +49,10 @@ The skill keeps clear limits: public data or accounts the user controls, polite 
 [![Proxy setup, made clear](assets/proxy-setup-cover.png)](skills/proxy-setup/SKILL.md)
 
 Start with one verified proxy connection, then use it in your application. The skill collects the connection details without asking for passwords in chat, chooses rotating or sticky behavior, verifies one small request with curl or Python Requests, and walks the first failure to its cause. Full instructions: [`SKILL.md`](skills/proxy-setup/SKILL.md).
+
+## proxylane-mcp
+
+Connect `https://proxylane.dev/mcp` over Streamable HTTP + OAuth 2.1 in Claude Code, Codex or Cursor with no API keys in chat. The agent checks `get_account`, resolves valid location codes with `residential_list_locations`, pre-checks every sticky session via `residential_check_connection` (`ok: true`, `max_score: 25`, UDP/WebRTC parity), and exports connections in `octo`, `adspower`, `dolphin` or `url` format — or quotes and exports static Native ISP IPs with explicit confirmation before any spend or mutation. Full instructions: [`SKILL.md`](skills/proxylane-mcp/SKILL.md).
 
 ## proxylane-api
 
